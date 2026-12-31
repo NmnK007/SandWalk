@@ -11,7 +11,7 @@ Milestones 0–7 are implemented and runtime-verified locally. Project: `D:\Sand
 - S-04 low-vibration spoof, neighbor/physical-prior anomaly detection and confidence reduction.
 - Physical expected yield vs reported yield review with cautionary language.
 - SHA-256 JSONL hash chain and verification. Each mission writes a unique JSONL file under `data/events/`.
-- Streamlit control room with live terrain, telemetry, mission advance, spoof/clear, water cut, reset, reported-yield adjustment, route comparison, alerts, and persistent per-mission ledger.
+- Streamlit control room with polished brand header, responsive terrain map, metric cards, grouped controls, route comparison cards, and tabbed sensor/yield/evidence panels. Existing mission advance, spoof/clear, water cut, reset, reported-yield adjustment, alerts, and persistent per-mission ledger remain available.
 - Standard-library unit tests: 13/13 pass.
 
 ## Architecture
@@ -43,7 +43,7 @@ $env:PIP_CACHE_DIR = 'D:\Sandwalk\.cache\pip'
 ```
 
 ## Testing status
-Passed: `D:\Sandwalk\.venv\Scripts\python.exe -m unittest discover -s tests -v` — 13/13 tests, final run 0.059 seconds. Passed Streamlit `AppTest` for initial render, mission advance, S-04 spoof, yield discrepancy control, water cut, spoof clear, ledger verification, and reset. Passed live server launch: `GET /_stcore/health` returned HTTP 200 with `ok`; `GET /` returned HTTP 200 with the Streamlit shell. Installed Streamlit 1.69.0 from the sole direct requirement in `requirements.txt`. No app dependency was installed globally.
+Passed: `D:\Sandwalk\.venv\Scripts\python.exe -m unittest discover -s tests -v` — 13/13 tests, final run 0.056 seconds. After UI polish, passed Streamlit `AppTest` for initial render, mission advance, S-04 spoof, yield discrepancy control, water cut, spoof clear, ledger verification, and reset. The refreshed live server returned HTTP 200 from `GET /_stcore/health` (body `ok`) and `/`. Installed Streamlit 1.69.0 from the sole direct requirement in `requirements.txt`. No app dependency was installed globally.
 
 ## Storage and environment
 Workspace, `.venv`, pip cache (`D:\Sandwalk\.cache\pip`), and temporary files (`D:\Sandwalk\tmp`) are on D:. Python base install is on D: at `D:\Tools\Python\Python31411`. WindowsApps aliases and `py` were not used. Before setup, reported free space was C: 293 GB and D: 220.8 GB. Application dependencies remain in `.venv`.

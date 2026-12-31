@@ -69,4 +69,12 @@ A* uses non-negative operational edge costs for distance, water, vibration, and 
 
 Python 3.14.11 runs from `D:\Tools\Python\Python31411`; the application environment is `D:\Sandwalk\.venv`. `python -m unittest discover -s tests -v` passed all 13 tests. Streamlit AppTest passed initial render, mission advance, sensor spoof, yield discrepancy, water cut, spoof clear, ledger verification, and reset. The live Streamlit server returned HTTP 200 for both `/` and `/_stcore/health`.
 
+## Judge walkthrough
+
+1. Open the app and click **Start / advance mission** several times. Watch the harvester move, water decrease, and spice extract when it reaches a deposit.
+2. After movement and harvest have generated vibration, click **Spoof sensor S-04** and advance the mission. S-04 should lose trust and the anomaly alert should appear when its low reading conflicts with neighboring sensors and the physical prior.
+3. Click **Inject +8 u reported yield**. Yield reconciliation should flag the mismatch for review; it is not proof of theft.
+4. Set the water-cut slider and click **Cut water supply**. The planner recalculates against the remaining budget. Repeat the cut to see it report when no target remains feasible.
+5. Check the Evidence ledger verification status, then click **Reset mission** to repeat the demonstration. Ledger verification is shown automatically; there is no separate verify button.
+
 See [HANDOFF.md](HANDOFF.md) for module responsibilities, setup details, test status, and remaining limitations.
